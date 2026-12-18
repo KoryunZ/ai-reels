@@ -1,0 +1,20 @@
+name: probe-gemini
+
+# Run by hand once after adding GEMINI_API_KEY: one 3-second 360p video, one image and one text call
+# (about $0.15 in total) to confirm the key works and the API answers in the shape the code expects.
+on:
+  workflow_dispatch:
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q requests
+      - run: python gemini.py probe
