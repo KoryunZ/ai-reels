@@ -1,0 +1,9 @@
+models/
+__pycache__/
+out/
+stories/**/clips/
+stories/**/refs/
+stories/**/*.mp4
+stories/**/*.jpg
+*.part.mp4
+.env
