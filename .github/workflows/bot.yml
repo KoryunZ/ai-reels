@@ -1,0 +1,105 @@
+name: reels-bot
+
+on:
+  schedule:
+    - cron: "17 5 * * *"     # 09:17 Dubai: write and send the day's script
+    - cron: "*/15 * * * *"   # every 15 minutes: a 10-second check for a new Telegram message
+  workflow_dispatch:
+    inputs:
+      daily:
+        description: "Also propose today's script now"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: reels-bot           # one run at a time; a video can take a while
+  cancel-in-progress: false
+
+jobs:
+  peek:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    outputs:
+      work: ${{ steps.p.outputs.work }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            peek.py
+            state
+      - id: p
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: |
+          if [ "${{ github.event.schedule }}" = "17 5 * * *" ] || [ "${{ inputs.daily }}" = "true" ]; then
+            python3 peek.py --daily
+          else
+            python3 peek.py
+          fi
+
+  tick:
+    needs: peek
+    if: needs.peek.outputs.work == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      MAX_USD: ${{ vars.MAX_USD || '12' }}
+      EPISODE_SECONDS: ${{ vars.EPISODE_SECONDS || '60' }}
+      VIDEO_RESOLUTION: ${{ vars.VIDEO_RESOLUTION || '720p' }}
+      SPEECH_MODELS: ${{ github.workspace }}/models
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          pip install -q -r requirements.txt
+
+      - name: Speech model (cached)
+        uses: actions/cache@v4
+        with:
+          path: models
+          key: speech-models-gigaam-v2-2025-04-19
+
+      - name: Download speech model if missing
+        run: |
+          if [ ! -d models/sherpa-onnx-nemo-ctc-giga-am-v2-russian-2025-04-19 ]; then
+            mkdir -p models && cd models
+            curl -sSL -o g.tar.bz2 https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-nemo-ctc-giga-am-v2-russian-2025-04-19.tar.bz2
+            tar xjf g.tar.bz2 && rm g.tar.bz2
+          fi
+
+      - name: Tick
+        run: |
+          if [ "${{ github.event.schedule }}" = "17 5 * * *" ] || [ "${{ inputs.daily }}" = "true" ]; then
+            python bot.py tick --daily
+          else
+            python bot.py tick
+          fi
+
+      - name: Keep the finished video for 7 days
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: videos-${{ github.run_id }}
+          path: stories/**/*.mp4
+          if-no-files-found: ignore
+          retention-days: 7
+
+      - name: Save state
+        if: always()
+        run: |
+          git config user.name "reels-bot"
+          git config user.email "reels-bot@users.noreply.github.com"
+          mkdir -p state stories && git add state stories
+          git diff --cached --quiet || (git commit -q -m "bot state $(date -u +%F_%H%M)" && git push -q)
