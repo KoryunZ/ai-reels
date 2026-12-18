@@ -1,0 +1,4 @@
+requests>=2.31
+sherpa-onnx>=1.10
+numpy>=1.26
+soundfile>=0.12

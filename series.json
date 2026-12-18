@@ -1,0 +1,59 @@
+{
+  "title": "СТАЖЁР",
+  "note": "Sample series written for this kit. Replace the title, cast and locations with your own.",
+  "language": "Russian",
+  "aspect": "9:16",
+  "style": "Photorealistic glossy drama look, natural skin texture, soft daylight, shallow depth of field, cinematic colour grade",
+  "caption_style": "white, thin wide sans-serif, lowercase, centred in the lower third, at most 2 lines",
+  "captions": {
+    "font_file": "fonts/Unbounded-Light.ttf",
+    "font_name": "Unbounded Light",
+    "size": 70,
+    "lowercase": true,
+    "strip_final_period": true,
+    "bottom_margin_pct": 22
+  },
+  "characters": {
+    "dana": {
+      "name": "Dana",
+      "role": "new intern, 22",
+      "look": "young woman, 22, shoulder-length dark wavy hair, light freckles, brown eyes",
+      "outfit": "oversized light-blue shirt, black trousers, white sneakers, a white badge clipped to the shirt",
+      "voice": "soft but steady young female voice",
+      "ref_image": "refs/dana_sheet.png"
+    },
+    "mark": {
+      "name": "Mark",
+      "role": "senior analyst and rival, 27",
+      "look": "tall man, 27, short dark-blond hair, sharp jawline, grey eyes",
+      "outfit": "fitted charcoal suit, white shirt, no tie, silver watch",
+      "voice": "confident, slightly mocking baritone",
+      "ref_image": "refs/mark_sheet.png"
+    },
+    "vera": {
+      "name": "Vera",
+      "role": "head of the department, 35",
+      "look": "woman, 35, sleek black bob, calm dark eyes",
+      "outfit": "cream blazer over a black top, thin gold necklace",
+      "voice": "calm, low, authoritative female voice",
+      "ref_image": "refs/vera_sheet.png"
+    }
+  },
+  "locations": {
+    "office": {
+      "name": "Open-space office",
+      "look": "modern open-space office on a high floor, floor-to-ceiling windows with a city skyline, rows of desks with monitors, colleagues working in the background, warm morning light",
+      "ref_image": "refs/office_plate.png"
+    },
+    "meeting": {
+      "name": "Meeting room",
+      "look": "glass-walled meeting room, long white table, large wall screen showing a simple line chart, a few colleagues seated around the table",
+      "ref_image": "refs/meeting_plate.png"
+    },
+    "lobby": {
+      "name": "Elevator lobby",
+      "look": "elevator lobby with a marble floor and brushed-steel elevator doors, warm evening light from a side window",
+      "ref_image": "refs/lobby_plate.png"
+    }
+  }
+}

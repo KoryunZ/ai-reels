@@ -1,0 +1,252 @@
+{
+  "checked": "2026-12-17",
+  "note": "Rates marked verified=false are estimates. Before every paid generation, read the credit number on the tool's Generate button.",
+  "default_engine": "kling45",
+  "max_shots_per_clip": 3,
+  "image_tools": [
+    "Google Flow (Nano Banana): character sheets, location plates and start frames from reference images",
+    "Kling image generator: same job inside a Kling subscription",
+    "Dreamina (Seedream): same job inside a Dreamina subscription"
+  ],
+  "engines": {
+    "kling45": {
+      "label": "Kling 4.5 Preview (kling.ai)",
+      "refs": false,
+      "min_seconds": 3,
+      "max_seconds": 45,
+      "russian": "Russian dialogue with lip sync is listed in Kling's 4.5 release notes. Not tested by us.",
+      "steps": [
+        "Model: Kling 4.5 Preview. Aspect: 9:16.",
+        "First frame: upload this sequence's start frame (section 3).",
+        "Length: {gen} s.",
+        "Run it as a 480p Draft first. When the draft is right, render the same shot at 1080p."
+      ],
+      "costs": [
+        {
+          "mode": "draft 480p",
+          "per_second": [
+            4,
+            4
+          ],
+          "verified": false,
+          "note": "4 credits a second reported from Kling's generation screen; matches the 20 credits a 5-second draft showed in the test account. Launch promo of up to 50% off until 21 Dec 2026"
+        },
+        {
+          "mode": "final 1080p",
+          "per_second": [
+            15,
+            15
+          ],
+          "verified": false,
+          "note": "15 credits a second reported from Kling's generation screen. Launch promo of up to 50% off until 21 Dec 2026"
+        }
+      ],
+      "plans": [
+        {
+          "name": "Kling Standard",
+          "usd": 8.8,
+          "credits": 660
+        },
+        {
+          "name": "Kling Pro",
+          "usd": 32.56,
+          "credits": 3000
+        },
+        {
+          "name": "Kling Premier",
+          "usd": 80.96,
+          "credits": 8000
+        }
+      ]
+    },
+    "flow_omni": {
+      "label": "Google Flow, Omni Flash 1.2",
+      "refs": true,
+      "min_seconds": 3,
+      "max_seconds": 10,
+      "russian": "Works in our test of 17 Dec 2026: four short Russian lines in two 360p clips, heard word for word by two speech recognizers, each in the right voice range. How natural the pronunciation sounds still needs a human ear.",
+      "tested": "17 Dec 2026, free plan: an 8 s and a 7 s clip at 360p, each with three scripted shots and character sheets as references. Cost 8 and 7 credits. Cuts landed within 0.1 s of the scripted seconds. The character sheets (Nano Banana 3) cost no credits.",
+      "steps": [
+        "In the project chat, press + and add the character sheet of every character in this sequence (a location plate is optional).",
+        "Start the prompt with: Create one video with Omni 1.2 Flash: {gen} seconds, vertical 9:16, 360p. Then paste the prompt below.",
+        "Read the credit number in the question it asks, then press Approve once. Do not choose 'always approve'.",
+        "Paid plans allow up to 15 s; seconds 11 to 15 cost double. Test at 360p, then run the keeper at 720p.",
+        "Download with the arrow icon, original size. The 720p upscale of a 360p clip needs a paid plan."
+      ],
+      "costs": [
+        {
+          "mode": "test 360p",
+          "per_second": [
+            1,
+            1
+          ],
+          "verified": true,
+          "note": "Flow credits page as read on 12 Dec 2026; matched the 8 and 7 credits charged on 17 Dec 2026"
+        },
+        {
+          "mode": "final 720p",
+          "per_second": [
+            3,
+            3
+          ],
+          "verified": true,
+          "note": "Flow credits page as read on 12 Dec 2026"
+        }
+      ],
+      "plans": [
+        {
+          "name": "Google AI Plus",
+          "usd": 4.99,
+          "credits": 200
+        },
+        {
+          "name": "Google AI Pro",
+          "usd": 19.99,
+          "credits": 1000
+        },
+        {
+          "name": "Google AI Ultra",
+          "usd": 99.99,
+          "credits": 10000
+        }
+      ]
+    },
+    "flow_veo_lite": {
+      "label": "Google Flow, Veo 3.1 Lite",
+      "refs": false,
+      "durations": [
+        4,
+        6,
+        8
+      ],
+      "max_seconds": 8,
+      "russian": "Not confirmed. Test it on the free 50 credits a day before paying.",
+      "steps": [
+        "Model: Veo 3.1 Lite. Aspect: 9:16.",
+        "First frame: upload this sequence's start frame (section 3).",
+        "Length: {gen} s."
+      ],
+      "costs": [
+        {
+          "mode": "720p",
+          "per_clip": [
+            10,
+            10
+          ],
+          "verified": true,
+          "note": "Flow credits page as read on 12 Dec 2026; 5 credits on Ultra"
+        }
+      ],
+      "plans": [
+        {
+          "name": "Google AI Plus",
+          "usd": 4.99,
+          "credits": 200
+        },
+        {
+          "name": "Google AI Pro",
+          "usd": 19.99,
+          "credits": 1000
+        },
+        {
+          "name": "Google AI Ultra",
+          "usd": 99.99,
+          "credits": 10000
+        }
+      ]
+    },
+    "seedance20": {
+      "label": "Dreamina, Seedance 2.0",
+      "refs": true,
+      "min_seconds": 4,
+      "max_seconds": 15,
+      "russian": "Not confirmed for 2.0. Check that the model is offered in your region before paying.",
+      "steps": [
+        "Model: Seedance 2.0. Aspect: 9:16.",
+        "Attach the character sheets and the location plate as reference images and name them in the prompt as @Image1, @Image2 and so on.",
+        "Length: {gen} s."
+      ],
+      "costs": [
+        {
+          "mode": "720p",
+          "per_second": [
+            17,
+            17
+          ],
+          "verified": true,
+          "note": "Dreamina pricing page"
+        }
+      ],
+      "plans": [
+        {
+          "name": "Dreamina Basic",
+          "usd": 15,
+          "credits": 1575
+        },
+        {
+          "name": "Dreamina Standard",
+          "usd": 36,
+          "credits": 3885
+        }
+      ]
+    },
+    "seedance25": {
+      "label": "Dreamina, Seedance 2.5",
+      "refs": true,
+      "min_seconds": 4,
+      "max_seconds": 30,
+      "russian": "Listed in a third-party guide only. Check that the model is offered in your region before paying.",
+      "steps": [
+        "Model: Seedance 2.5. Aspect: 9:16.",
+        "Attach the character sheets and the location plate as reference images and name them in the prompt as @Image1, @Image2 and so on.",
+        "Length: {gen} s."
+      ],
+      "costs": [
+        {
+          "mode": "720p",
+          "per_second": [
+            37,
+            37
+          ],
+          "verified": true,
+          "note": "third-party reading of Dreamina's credit table"
+        }
+      ],
+      "plans": [
+        {
+          "name": "Dreamina Basic",
+          "usd": 15,
+          "credits": 1575
+        },
+        {
+          "name": "Dreamina Standard",
+          "usd": 36,
+          "credits": 3885
+        }
+      ]
+    },
+    "gemini_api": {
+      "label": "Gemini API, Omni 1.2 Flash",
+      "refs": true,
+      "min_seconds": 3,
+      "max_seconds": 12,
+      "max_characters": 2,
+      "russian": "Same model as Flow's Omni Flash 1.2, which passed the Russian test of 17 Dec 2026. Google lists only English as fully evaluated.",
+      "steps": [
+        "Run by produce.py through the Gemini API; nothing to do by hand."
+      ],
+      "costs": [
+        {
+          "mode": "720p",
+          "per_second": [
+            0.074,
+            0.074
+          ],
+          "unit": "USD",
+          "verified": false,
+          "note": "Gemini API Standard tier, about $0.07 a second at 720p, read 18 Dec 2026"
+        }
+      ]
+    }
+  }
+}
