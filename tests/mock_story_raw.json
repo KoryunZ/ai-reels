@@ -1,0 +1,107 @@
+{
+ "title": "КОНСПЕКТ",
+ "hook": "A student finds her missing lecture notes in a stranger's hands.",
+ "cliffhanger": "An old photo of her family's house falls out of the notebook.",
+ "style": "Photorealistic glossy drama look, natural skin texture, warm lamp light in a dark room, shallow depth of field, cinematic colour grade",
+ "characters": [
+  {
+   "key": "lena",
+   "name": "Lena",
+   "role": "top student, 19",
+   "look": "young woman, 19, auburn hair in a low ponytail, round thin-framed glasses, green eyes, light freckles",
+   "outfit": "grey hoodie over a white shirt, dark jeans, a canvas backpack on one shoulder",
+   "voice": "clear, sharp young female voice"
+  },
+  {
+   "key": "artyom",
+   "name": "Artyom",
+   "role": "new student, 20",
+   "look": "young man, 20, dark curly hair, calm brown eyes, slim face",
+   "outfit": "black denim jacket over a plain grey t-shirt, a thin silver chain",
+   "voice": "calm, low young male voice"
+  }
+ ],
+ "locations": [
+  {
+   "key": "library",
+   "name": "University library at night",
+   "look": "university library at night, long wooden tables with green desk lamps, tall bookshelves, dark windows, almost empty, warm pools of light"
+  }
+ ],
+ "shots": [
+  {
+   "id": 1,
+   "location": "library",
+   "type": "wide",
+   "characters": [
+    "lena",
+    "artyom"
+   ],
+   "seconds": 2.5,
+   "camera": "slow tracking shot following Lena",
+   "action": "Lena walks fast between the tables toward Artyom, who sits alone under a green lamp reading an open notebook"
+  },
+  {
+   "id": 2,
+   "location": "library",
+   "type": "two-shot",
+   "characters": [
+    "lena",
+    "artyom"
+   ],
+   "seconds": 3,
+   "camera": "medium shot from the side of the table",
+   "action": "Lena stops at his table and points at the notebook in his hands",
+   "speaker": "lena",
+   "line": "Это мой конспект."
+  },
+  {
+   "id": 3,
+   "location": "library",
+   "type": "close-up",
+   "characters": [
+    "artyom"
+   ],
+   "seconds": 2.5,
+   "camera": "static",
+   "action": "Artyom does not look up and calmly turns a page",
+   "speaker": "artyom",
+   "line": "Знаю. В нём ошибка."
+  },
+  {
+   "id": 4,
+   "location": "library",
+   "type": "close-up",
+   "characters": [
+    "lena"
+   ],
+   "seconds": 1.5,
+   "camera": "static",
+   "action": "Lena frowns and leans closer",
+   "speaker": "lena",
+   "line": "Где?"
+  },
+  {
+   "id": 5,
+   "location": "library",
+   "type": "insert",
+   "characters": [],
+   "seconds": 2,
+   "camera": "macro, top-down",
+   "action": "A man's hand slides the open notebook across the wooden table; an old faded photograph of a small wooden house by a lake slips out from between the pages and lands face up under the lamp"
+  },
+  {
+   "id": 6,
+   "location": "library",
+   "type": "close-up",
+   "characters": [
+    "lena"
+   ],
+   "seconds": 3,
+   "camera": "slow push-in",
+   "action": "Lena stares down at the photograph, then slowly raises her eyes to him, shaken",
+   "speaker": "lena",
+   "line": "Откуда у тебя это фото?"
+  }
+ ]
+}
